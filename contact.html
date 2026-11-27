@@ -119,6 +119,36 @@ footer{border-top:1px solid var(--line);text-align:center;padding-block:28px 36p
 .cbanner .glow{position:absolute;inset:0;height:100%;mix-blend-mode:screen;opacity:.75;animation:cglow 3.6s ease-in-out infinite;pointer-events:none}
 @keyframes cglow{0%,100%{opacity:.45}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.cbanner .glow{animation:none;opacity:.8}}
+
+/* mobile menu */
+.mtog{display:none}
+@media (max-width:1024px),(hover:none) and (pointer:coarse) and (max-width:1366px){
+  .head .in{flex-wrap:nowrap;position:relative}
+  .head .name{flex:1;min-width:0}
+  .mtog{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-right:-10px;padding:0 10px;border:0;background:none;color:inherit;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+  .mtog span{display:block;height:1.6px;width:24px;background:currentColor;border-radius:2px;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+  .head.mopen .mtog span:nth-child(1){transform:translateY(6.6px) rotate(45deg)}
+  .head.mopen .mtog span:nth-child(2){opacity:0;transform:scaleX(.2)}
+  .head.mopen .mtog span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
+  .head nav{position:absolute;left:0;right:0;top:100%;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border-top:1px solid rgba(0,0,0,.06);color:#111;box-shadow:0 24px 40px -24px rgba(0,0,0,.35);clip-path:inset(0 0 100% 0);transform:translateY(-10px);opacity:0;visibility:hidden;transition:clip-path .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s linear .55s}
+  .head.mopen nav{clip-path:inset(0 0 0 0);transform:none;opacity:1;visibility:visible;transition:clip-path .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s}
+  .head nav ul{flex-direction:column;flex-wrap:nowrap;gap:0;padding:6px max(20px,env(safe-area-inset-left,0px)) 18px}
+  .head nav ul{counter-reset:mi}
+  .head nav li{counter-increment:mi;border-bottom:1px solid rgba(0,0,0,.08);opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+  .head nav li:last-child{border-bottom:0}
+  .head.mopen nav li{opacity:1;transform:none}
+  .head.mopen nav li:nth-child(1){transition-delay:.08s}.head.mopen nav li:nth-child(2){transition-delay:.13s}.head.mopen nav li:nth-child(3){transition-delay:.18s}
+  .head.mopen nav li:nth-child(4){transition-delay:.23s}.head.mopen nav li:nth-child(5){transition-delay:.28s}.head.mopen nav li:nth-child(6){transition-delay:.33s}
+  .head nav a{display:flex;align-items:center;gap:16px;padding:16px 2px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;background:none!important;opacity:1;transition:padding .3s,color .3s}
+  .head nav a::before{content:counter(mi,decimal-leading-zero);font-size:10px;letter-spacing:.1em;color:#9a8366;font-weight:500;width:18px}
+  .head nav a::after{content:"\2192";margin-left:auto;font-size:14px;color:#9a8366;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
+  .head nav a:hover,.head nav a:active{padding-left:8px}
+  .head nav a:hover::after,.head nav a:active::after{opacity:1;transform:none}
+  .head nav a[aria-current="page"]{color:#111;font-weight:700}
+  .head nav a[aria-current="page"]::after{opacity:1;transform:none;content:"\25CF";font-size:8px;color:#111}
+  .head.mopen{background:transparent!important;color:#111!important;box-shadow:none!important}
+  .head.mopen::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+}
 </style>
 </head>
 <body>
@@ -126,7 +156,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding-block:28px 36p
 <header class="head">
   <div class="in gut">
     <a class="name" href="index.html">S M Imran Hassan.</a>
-    <nav aria-label="Main">
+    <button class="mtog" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    <nav aria-label="Main" id="mnav">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About Me</a></li>
@@ -172,5 +203,12 @@ footer{border-top:1px solid var(--line);text-align:center;padding-block:28px 36p
 <footer>© S M Imran Hassan / <span class="yr">2026</span></footer><script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 
 
+<script>(function(){var h=document.querySelector('.head'),b=h&&h.querySelector('.mtog');if(!b)return;
+function set(o){h.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(){set(!h.classList.contains('mopen'))});
+h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(h.classList.contains('mopen')&&!h.contains(e.target))set(false)});
+var mq=matchMedia('(max-width:1024px),(hover:none) and (pointer:coarse) and (max-width:1366px)');addEventListener('resize',function(){if(!mq.matches)set(false)});})();</script>
 </body>
 </html>

@@ -130,18 +130,18 @@ button{font:inherit;color:inherit}
 .sec{display:flex;flex-direction:column;gap:12px;background:var(--tint);padding:clamp(24px,3.4vw,52px) clamp(14px,2.6vw,40px) clamp(28px,3.6vw,56px)}
 .sec .wall-head{padding-top:0!important}
 .wall{gap:clamp(18px,2.4vw,32px)!important}
-.life{background:radial-gradient(120% 90% at 30% 40%,#f7f3ec 0%,#ece5da 60%,#e3dbce 100%);padding-block:clamp(64px,8vw,120px)}
-.life-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
-.life-pic{margin:0;justify-self:end;width:100%;max-width:460px;box-shadow:0 2px 4px rgba(40,30,20,.08),0 30px 60px -24px rgba(40,30,20,.45),0 60px 120px -60px rgba(40,30,20,.35)}
+.life{background:radial-gradient(120% 90% at 30% 40%,#f7f3ec 0%,#ece5da 60%,#e3dbce 100%);padding-block:clamp(40px,5vw,72px);overflow:hidden}
+.life-in{max-width:880px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.life-pic{margin:0;justify-self:end;width:clamp(220px,24vw,320px);box-shadow:0 2px 4px rgba(40,30,20,.08),0 22px 44px -20px rgba(40,30,20,.42)}
 .life-pic img{width:100%;height:auto;display:block}
 .life-txt{display:grid;gap:16px;max-width:44ch}
 .life-eye{margin:0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7a6f60}
-.life-txt h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.8vw,52px);letter-spacing:.04em;text-transform:uppercase;line-height:1.05;color:#1a1612}
+.life-txt h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.6vw,36px);letter-spacing:.04em;text-transform:uppercase;line-height:1.05;color:#1a1612}
 .life-q{margin:6px 0 0;padding-left:22px;border-left:2px solid #b9ab95;display:grid;gap:12px}
-.life-q p{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(22px,2.1vw,30px);line-height:1.35;color:#2c261f}
+.life-q p{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(18px,1.6vw,23px);line-height:1.35;color:#2c261f}
 .life-q cite{font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7a6f60}
 @media (max-width:760px){.life-q{padding-left:0;border-left:0;padding-top:16px;border-top:2px solid #b9ab95}}
-@media (max-width:760px){.life-in{grid-template-columns:1fr;justify-items:center;text-align:center}.life-pic{justify-self:center;max-width:380px}.life-txt{justify-items:center}}
+@media (max-width:760px){.life-in{grid-template-columns:1fr;justify-items:center;text-align:center}.life-pic{justify-self:center;width:min(280px,80%)}.life-txt{justify-items:center}}
 .s-bd{--tint:#f6f1e9}
 .intro{gap:0!important}
 .intro p{margin:0}
@@ -202,6 +202,11 @@ button{font:inherit;color:inherit}
 .press-row figcaption b{font-weight:500;color:var(--fg)}
 .press-row figcaption span{color:var(--muted)}
 @media (max-width:760px){.press-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.press-row figure:first-child{grid-column:1/-1}}
+.edu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:center;margin:4px 0 6px}
+.about .edu figure{margin:0;max-width:none;width:100%;background:var(--soft);box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 34px -18px rgba(0,0,0,.35)}
+.about .edu img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+.about .edu p{margin:0 0 1em!important}.about .edu p:last-child{margin-bottom:0!important}
+@media (max-width:700px){.edu{grid-template-columns:1fr}.about .edu figure{max-width:420px;margin:0 auto}}
 .about .txt h3{margin:clamp(14px,2vw,26px) 0 0;padding-top:clamp(22px,3vw,34px);border-top:1px solid var(--line);font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.3vw,32px);letter-spacing:.04em;text-transform:uppercase;line-height:1.15;text-align:center}
 .about .txt a{text-underline-offset:3px}
 .about .txt p.lead{font-family:var(--serif);font-weight:500;font-size:clamp(21px,1.9vw,25px);line-height:1.4;color:var(--fg);text-align:center}
@@ -247,6 +252,36 @@ button{font:inherit;color:inherit}
 .r{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
 .r.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.doors>*{opacity:1;transform:none}.r{opacity:1;transform:none}}
+
+/* mobile menu */
+.mtog{display:none}
+@media (max-width:1024px),(hover:none) and (pointer:coarse) and (max-width:1366px){
+  .head .in{flex-wrap:nowrap;position:relative}
+  .head .name{flex:1;min-width:0}
+  .mtog{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-right:-10px;padding:0 10px;border:0;background:none;color:inherit;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+  .mtog span{display:block;height:1.6px;width:24px;background:currentColor;border-radius:2px;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+  .head.mopen .mtog span:nth-child(1){transform:translateY(6.6px) rotate(45deg)}
+  .head.mopen .mtog span:nth-child(2){opacity:0;transform:scaleX(.2)}
+  .head.mopen .mtog span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
+  .head nav{position:absolute;left:0;right:0;top:100%;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border-top:1px solid rgba(0,0,0,.06);color:#111;box-shadow:0 24px 40px -24px rgba(0,0,0,.35);clip-path:inset(0 0 100% 0);transform:translateY(-10px);opacity:0;visibility:hidden;transition:clip-path .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s linear .55s}
+  .head.mopen nav{clip-path:inset(0 0 0 0);transform:none;opacity:1;visibility:visible;transition:clip-path .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s}
+  .head nav ul{flex-direction:column;flex-wrap:nowrap;gap:0;padding:6px max(20px,env(safe-area-inset-left,0px)) 18px}
+  .head nav ul{counter-reset:mi}
+  .head nav li{counter-increment:mi;border-bottom:1px solid rgba(0,0,0,.08);opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+  .head nav li:last-child{border-bottom:0}
+  .head.mopen nav li{opacity:1;transform:none}
+  .head.mopen nav li:nth-child(1){transition-delay:.08s}.head.mopen nav li:nth-child(2){transition-delay:.13s}.head.mopen nav li:nth-child(3){transition-delay:.18s}
+  .head.mopen nav li:nth-child(4){transition-delay:.23s}.head.mopen nav li:nth-child(5){transition-delay:.28s}.head.mopen nav li:nth-child(6){transition-delay:.33s}
+  .head nav a{display:flex;align-items:center;gap:16px;padding:16px 2px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;background:none!important;opacity:1;transition:padding .3s,color .3s}
+  .head nav a::before{content:counter(mi,decimal-leading-zero);font-size:10px;letter-spacing:.1em;color:#9a8366;font-weight:500;width:18px}
+  .head nav a::after{content:"\2192";margin-left:auto;font-size:14px;color:#9a8366;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
+  .head nav a:hover,.head nav a:active{padding-left:8px}
+  .head nav a:hover::after,.head nav a:active::after{opacity:1;transform:none}
+  .head nav a[aria-current="page"]{color:#111;font-weight:700}
+  .head nav a[aria-current="page"]::after{opacity:1;transform:none;content:"\25CF";font-size:8px;color:#111}
+  .head.mopen{background:transparent!important;color:#111!important;box-shadow:none!important}
+  .head.mopen::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+}
 </style>
 
 </head>
@@ -254,7 +289,8 @@ button{font:inherit;color:inherit}
 <header class="head" id="head">
   <div class="in gut">
     <a class="name" href="index.html">S M Imran Hassan.</a>
-    <nav aria-label="Main">
+    <button class="mtog" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    <nav aria-label="Main" id="mnav">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html" aria-current="page">About Me</a></li>
@@ -276,6 +312,15 @@ button{font:inherit;color:inherit}
     <p class="lead">I am S M Imran Hassan, and for more than fifteen years I have tried to tell the truth of a moment through the quiet language of light.</p>
     <p>I come from Khulna, Bangladesh. As a child, while others reached for toys, I was enchanted by the camera itself, by the quiet mechanism that could catch a moment and keep it. That fascination became my most faithful companion. When I finished college, my older brother gave me my first camera, a Fujifilm 5600s, and with it the streets became my classroom. I wandered them for hours, drawn to faces, rituals and the small, unguarded gestures that make up ordinary life.</p>
     <p>What began as a hobby slowly became a calling. I studied the craft, gathered everything I could learn, and resolved to reach the very top of it. Convincing my family that photography could be a career took time, but I never stopped making pictures. My first recognition came when one of my photographs was selected for the International Inter University Photography Exhibition (IIUPE), organised by the North South University Photography Club (NSUPC), shown alongside work from 23 countries. Soon after, I won second prize in the Click and Caption Photo Contest organised by Save the Children UK. That moment changed everything. I upgraded my equipment with the prize money, and my family, who had watched with quiet concern, came forward to support me with all their heart.</p>
+    <h3>Education</h3>
+    <div class="edu">
+      <figure><img src="images/graduation.jpg" alt="S M Imran Hassan smiling in his graduation cap and gown, holding his certificate among fellow graduates, in black and white" loading="lazy"></figure>
+      <div>
+        <p>Alongside the camera, I completed my formal education at Northern University Bangladesh, where I earned a Bachelor of Business Administration (BBA) and went on to complete a Master of Business Administration (MBA).</p>
+        <p>Those years gave me more than two degrees. They taught me how to plan, lead and build something that lasts, and that grounding in business is what allowed me to turn a passion for photography into Purple Bird, first in Bangladesh and later in Australia.</p>
+      </div>
+    </div>
+    <h3>Purple Bird</h3>
     <p>Wedding photography was still a new idea in Khulna when I decided to make it my profession. I prepared carefully, invested in the right equipment, and in the early days photographed weddings and ceremonies without pay simply to sharpen my eye. As people began to see and share the work online, the assignments followed, and I have never had to look back. In 2015, together with a circle of young and gifted friends, I founded Purple Bird. It grew into a studio with branches in major cities across Bangladesh and its home in Khulna, and we have since been entrusted with a couple of thousand weddings, each one a story of its own.</p>
     <p>Purple Bird also grew beyond the camera. The Photography Institute of Purple Bird teaches the craft to new photographers, and Purple Bird Production looks after production work. Together they have created livelihoods for creative people across the country who now practise photography as their profession. At university I founded the Northern University Photography Club (NUBPC), and I have served as Ambassador for Khulna and Joint Secretary of Wedding &amp; Portrait Photographers Bangladesh (WPPB). My photographs have been featured in newspapers including The Daily Star, The Independent and the Daily Jugantor, and exhibited in national and international competitions.</p>
     <div class="apics">
@@ -411,6 +456,13 @@ button{font:inherit;color:inherit}
 })();
 </script>
 <script>(function(){function go(){document.querySelectorAll('img.bg[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)})})();</script>
+<script>(function(){var h=document.querySelector('.head'),b=h&&h.querySelector('.mtog');if(!b)return;
+function set(o){h.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(){set(!h.classList.contains('mopen'))});
+h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(h.classList.contains('mopen')&&!h.contains(e.target))set(false)});
+var mq=matchMedia('(max-width:1024px),(hover:none) and (pointer:coarse) and (max-width:1366px)');addEventListener('resize',function(){if(!mq.matches)set(false)});})();</script>
 
 </body>
 </html>
